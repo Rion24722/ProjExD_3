@@ -159,14 +159,20 @@ def main():
                 beam = Beam(bird)            
         screen.blit(bg_img, [0, 0])
         
-        if bomb:
+        if bomb is not None:
             if bird.rct.colliderect(bomb.rct):
-                # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
+            # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
                 bird.change_img(8, screen)
+                fonto = pg.font.Font(None, 80)
+                txt = fonto.render("Game Over", True, (255, 0, 0))
+                screen.blit(txt, [WIDTH//2-150, HEIGHT//2])
                 pg.display.update()
                 time.sleep(1)
                 return
-
+        
+        # if bomb.rct.colliderect(bomb.rct):
+        #     beam = None
+        #     bomb = None
 
         key_lst = pg.key.get_pressed()
         if bomb is not None:
@@ -178,9 +184,9 @@ def main():
                     pg.display.update()
                     time.sleep(1)
         bird.update(key_lst, screen)
-        if beam:
+        if beam is not None:
             beam.update(screen)
-        if bomb:  
+        if bomb is not None:   
             bomb.update(screen)
         pg.display.update()
         tmr += 1
